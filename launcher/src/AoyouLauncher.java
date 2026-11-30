@@ -2221,15 +2221,6 @@ public class AoyouLauncher {
             "        reachableUrl = url.replace(/\\/$/, '');\n" +
             "        break;\n" +
             "      }\n" +
-            "      if (!ext.definitive) {\n" +
-            "        const localProbe = await httpProbeOnce(url, 4000);\n" +
-            "        if (isPanelResponse(localProbe, localSig)) {\n" +
-            "          reachableUrl = url.replace(/\\/$/, '');\n" +
-            "          break;\n" +
-            "        }\n" +
-            "        failReasons.push(url + ' -> ' + ext.reason + ' / ' + (localProbe.ok ? ('HTTP ' + localProbe.status) : localProbe.err));\n" +
-            "        continue;\n" +
-            "      }\n" +
             "      failReasons.push(url + ' -> ' + ext.reason);\n" +
             "    }\n" +
             "    if (reachableUrl) break;\n" +
