@@ -91,7 +91,7 @@ jobs:
         run: |
           mkdir -p build/classes/META-INF
           # 注意：源码含中文注释，必须指定 UTF-8，否则在非中文 locale 的 runner 上 javac 会报 unmappable character
-          javac -encoding UTF-8 -d build/classes launcher/src/AoyouLauncher.java
+          javac --release 21 -encoding UTF-8 -d build/classes launcher/src/AoyouLauncher.java
           # 清单用原仓库里那份（含 Implementation-Title/Version）
           cp launcher/META-INF/MANIFEST.MF build/classes/META-INF/MANIFEST.MF
           NM_STAMP=$(cat app/package.json runtime/node_modules/.package-lock.json 2>/dev/null | sha256sum | cut -d' ' -f1)
