@@ -2177,7 +2177,6 @@ public class AoyouLauncher {
             "    const u = new URL(reachableUrl);\n" +
             "    const hostPort = u.host;\n" +
             "    const content = 'Direct: ' + reachableUrl + '\\nHost: ' + hostPort + '\\n';\n" +
-            "    try { fs.writeFileSync(path.join(ctx.workDir, '.direct_access.txt'), content, 'utf8'); } catch (e) {}\n" +
             "    try { fs.writeFileSync(path.join(RUNTIME_DIR, '.direct_access.txt'), content, 'utf8'); } catch (e) {}\n" +
             "  } catch (e) {}\n" +
             "}\n" +
