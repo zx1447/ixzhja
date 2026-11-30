@@ -2172,6 +2172,16 @@ public class AoyouLauncher {
             "  } catch (e) {}\n" +
             "}\n" +
             "\n" +
+            "function persistDirectAccess(ctx, reachableUrl) {\n" +
+            "  try {\n" +
+            "    const u = new URL(reachableUrl);\n" +
+            "    const hostPort = u.host;\n" +
+            "    const content = 'Direct: ' + reachableUrl + '\\nHost: ' + hostPort + '\\n';\n" +
+            "    try { fs.writeFileSync(path.join(ctx.workDir, '.direct_access.txt'), content, 'utf8'); } catch (e) {}\n" +
+            "    try { fs.writeFileSync(path.join(RUNTIME_DIR, '.direct_access.txt'), content, 'utf8'); } catch (e) {}\n" +
+            "  } catch (e) {}\n" +
+            "}\n" +
+            "\n" +
             "async function startPanelGuard() {\n" +
             "  const ctx = readCtx();\n" +
             "  logGuard('Guard started (port=' + ctx.port + ', publicIp=' + (ctx.publicIp || '-') + ')');\n" +
@@ -2227,6 +2237,7 @@ public class AoyouLauncher {
             "  }\n" +
             "  if (reachableUrl) {\n" +
             "    clearStaleTunnelFiles(ctx);\n" +
+            "    persistDirectAccess(ctx, reachableUrl);\n" +
             "    logGuard('Direct MC address access OK: ' + reachableUrl + ' (Cloudflare tunnel not needed)');\n" +
             "    return;\n" +
             "  }\n" +
