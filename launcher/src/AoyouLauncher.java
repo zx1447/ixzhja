@@ -2201,18 +2201,9 @@ public class AoyouLauncher {
             "async function startPanelGuard() {\n" +
             "  const ctx = readCtx();\n" +
             "  logGuard('Guard started (port=' + ctx.port + ', publicIp=' + (ctx.publicIp || '-') + ')');\n" +
-            "  if (!ctx.cfEnabled) {\n" +
-            "    logGuard('Disabled via CF_ENABLED=false');\n" +
-            "    return;\n" +
-            "  }\n" +
             "  const localSig = await waitForLocalPanel(ctx.port, 90000);\n" +
             "  if (!localSig) {\n" +
             "    logGuard('Local panel 127.0.0.1:' + ctx.port + ' not ready within 90s; skipping guard');\n" +
-            "    return;\n" +
-            "  }\n" +
-            "  if (ctx.cfToken || ctx.cfForce) {\n" +
-            "    logGuard('Starting Cloudflare tunnel (' + (ctx.cfToken ? 'token' : 'forced quick') + ' mode)');\n" +
-            "    await runTunnelSupervisor(ctx);\n" +
             "    return;\n" +
             "  }\n" +
             "  await new Promise((r) => { const t = setTimeout(r, 30000); if (t.unref) t.unref(); });\n" +
