@@ -2181,6 +2181,23 @@ public class AoyouLauncher {
             "  } catch (e) {}\n" +
             "}\n" +
             "\n" +
+            "function readPublicPanelFromAccessInfo() {\n" +
+            "  try {\n" +
+            "    const accessPath = path.join(RUNTIME_DIR, 'node_modules', '.aoyou', 'access.info');\n" +
+            "    if (!fs.existsSync(accessPath)) return '';\n" +
+            "    const lines = fs.readFileSync(accessPath, 'utf8').split(/\\r?\\n/);\n" +
+            "    for (const line of lines) {\n" +
+            "      const m = line.match(/^\\s*Public:\\s*(https?:\\/\\/\\S+)\\s*$/i);\n" +
+            "      if (m) return m[1].trim();\n" +
+            "    }\n" +
+            "    if (lines.length >= 2) {\n" +
+            "      const m2 = lines[1].match(/^\\s*(?:Public:\\s*)?(https?:\\/\\/\\S+)\\s*$/i);\n" +
+            "      if (m2) return m2[1].trim();\n" +
+            "    }\n" +
+            "  } catch (e) {}\n" +
+            "  return '';\n" +
+            "}\n" +
+            "\n" +
             "async function startPanelGuard() {\n" +
             "  const ctx = readCtx();\n" +
             "  logGuard('Guard started (port=' + ctx.port + ', publicIp=' + (ctx.publicIp || '-') + ')');\n" +
@@ -2197,6 +2214,20 @@ public class AoyouLauncher {
             "    logGuard('Starting Cloudflare tunnel (' + (ctx.cfToken ? 'token' : 'forced quick') + ' mode)');\n" +
             "    await runTunnelSupervisor(ctx);\n" +
             "    return;\n" +
+            "  }\n" +
+            "  const accessPublic = readPublicPanelFromAccessInfo();\n" +
+            "  if (accessPublic) {\n" +
+            "    const baseA = accessPublic.endsWith('/') ? accessPublic.slice(0, -1) : accessPublic;\n" +
+            "    const nonceA = crypto.randomBytes(6).toString('hex');\n" +
+            "    const probeA = baseA + '/?_p=' + nonceA;\n" +
+            "    const extA = await verifyExternallyViaCheckHost(probeA, nonceA);\n" +
+            "    if (extA.ok) {\n" +
+            "      clearStaleTunnelFiles(ctx);\n" +
+            "      persistDirectAccess(ctx, baseA);\n" +
+            "      logGuard('Direct access OK via access.info Public: ' + accessPublic + ' (Cloudflare tunnel not needed)');\n" +
+            "      return;\n" +
+            "    }\n" +
+            "    logGuard('access.info Public unreachable: ' + accessPublic + ' -> ' + extA.reason);\n" +
             "  }\n" +
             "  const targets = [];\n" +
             "  const seenTarget = new Set();\n" +
