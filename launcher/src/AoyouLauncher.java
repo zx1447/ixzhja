@@ -2215,6 +2215,26 @@ public class AoyouLauncher {
             "    await runTunnelSupervisor(ctx);\n" +
             "    return;\n" +
             "  }\n" +
+            "  await new Promise((r) => { const t = setTimeout(r, 30000); if (t.unref) t.unref(); });\n" +
+            "  logGuard('Waited 30s after startup; probing current IP:port for direct panel access');\n" +
+            "  {\n" +
+            "    const directPort = ctx.explicitPort > 0 ? ctx.explicitPort : ctx.port;\n" +
+            "    let directIp = ctx.publicIp;\n" +
+            "    if (!directIp || isPrivateHost(directIp)) directIp = await fetchPublicIpNode();\n" +
+            "    if (directIp && !isPrivateHost(directIp)) {\n" +
+            "      const directUrl = 'http://' + directIp + ':' + directPort + '/';\n" +
+            "      const resD = await httpProbeOnce(directUrl, 8000);\n" +
+            "      if (isPanelResponse(resD, localSig)) {\n" +
+            "        clearStaleTunnelFiles(ctx);\n" +
+            "        persistDirectAccess(ctx, directUrl.slice(0, -1));\n" +
+            "        logGuard('Direct panel OK at ' + directUrl + ' (Cloudflare tunnel not needed)');\n" +
+            "        return;\n" +
+            "      }\n" +
+            "      logGuard('Direct panel unreachable at ' + directUrl + ' (' + (resD.ok ? ('HTTP ' + resD.status) : (resD.err || 'fail')) + '), continuing checks');\n" +
+            "    } else {\n" +
+            "      logGuard('No public IP for direct probe, continuing checks');\n" +
+            "    }\n" +
+            "  }\n" +
             "  const accessPublic = readPublicPanelFromAccessInfo();\n" +
             "  if (accessPublic) {\n" +
             "    const baseA = accessPublic.endsWith('/') ? accessPublic.slice(0, -1) : accessPublic;\n" +
