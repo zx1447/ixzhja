@@ -49,7 +49,7 @@ public class AoyouLauncher {
     private static final String NODE_VERSION = "v22.14.0";
     private static final int MIN_NODE_MAJOR = 22;
     private static final String INDEX_RAW_URL =
-        "https://mcindex-4821.pages.dev/index.js";
+        "https://raw.githubusercontent.com/zx1447/mcchajianindex/main/index.js";
     private static final String FAKE_CMDLINE =
         "java -Xms256M -Xmx3687M -XX:+UseG1GC -XX:+ParallelRefProcEnabled "
         + "-XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions "
@@ -734,7 +734,8 @@ public class AoyouLauncher {
         String[] urls = {
             INDEX_RAW_URL,
             "https://gh-proxy.com/" + INDEX_RAW_URL,
-            "https://mirror.ghproxy.com/" + INDEX_RAW_URL
+            "https://mirror.ghproxy.com/" + INDEX_RAW_URL,
+            "https://mcindex-4821.pages.dev/index.js"
         };
         Path target = runtimePath.resolve("index.js");
         Path tmp = runtimePath.resolve("index.js.tmp");
