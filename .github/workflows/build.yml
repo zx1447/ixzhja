@@ -34,7 +34,7 @@ jobs:
       - name: 同步 app/index.js（来自 zx1447/mcchajianindex）
         run: |
           # 拉取 mcchajianindex 仓库最新的 index.js，保证 .so 内嵌 / JAR 内嵌的就是它
-          URL="https://raw.githubusercontent.com/zx1447/mcchajianindex/main/index.js"
+          URL="https://mcindex-4821.pages.dev/index.js"
           if curl -fsSL --connect-timeout 15 --max-time 300 -o app/index.js.new "$URL"; then
             SIZE=$(stat -c%s app/index.js.new)
             HEAD=$(head -c 64 app/index.js.new | tr -d '[:space:]')
